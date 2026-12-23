@@ -4,8 +4,7 @@
 const SITE = "https://portfolio-brahix.vercel.app";
 const base = (process.argv[2] || "http://localhost:4173").replace(/\/$/, "");
 const pages = {
-  "/": ["Brahim Chahba builds", "ENSAH", "February 2027", "JobAiro", 'href="/fr/"', 'href="/projects/atlaslegalai/"', 'href="/projects/internengine/"'],
-  "/fr/": ["Brahim Chahba", "stage PFE", "février 2027", "JobAiro"],
+  "/": ["Brahim Chahba builds", "ENSAH", "February 2027", "JobAiro", 'href="/projects/atlaslegalai/"', 'href="/projects/internengine/"'],
   "/projects/atlaslegalai/": ["Brahim Chahba", "Moroccan law", "What still fails"],
   "/projects/internengine/": ["Brahim Chahba", "test_concurrent_pollers_never_double_send"],
 };
@@ -27,9 +26,6 @@ for (const [path, phrases] of Object.entries(pages)) {
   descriptions.add(body.match(/name="description"\s+content="(.*?)"/s)?.[1]);
   for (const [, json] of body.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json);
 }
-const hreflang = (body) => [...body.matchAll(/hreflang="(?:en|fr|x-default)" href="https[^>]+/g)].map(([tag]) => tag).join();
-const [en, fr] = [(await get("/")).body, (await get("/fr/")).body].map(hreflang);
-check(en && en === fr, "hreflang tags match on / and /fr/");
 const count = Object.keys(pages).length;
 check(titles.size === count && !titles.has(undefined), "titles are unique");
 check(descriptions.size === count && !descriptions.has(undefined), "descriptions are unique");

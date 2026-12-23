@@ -124,7 +124,6 @@ function SiteNav() {
               {item.label}
             </a>
           ))}
-          <a href="/fr/" lang="fr" hrefLang="fr">Français</a>
         </nav>
       </div>
     </header>
