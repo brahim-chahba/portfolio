@@ -160,6 +160,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact-actions { display: grid; justify-items: start; gap: 1.3rem; }
 .button-light { color: var(--color-ink); border-color: #fff; background: #fff; box-shadow: 7px 7px 0 var(--color-ink); }
 .button-light:hover { transform: translate(3px, 3px); box-shadow: 4px 4px 0 var(--color-ink); }
+.contact-email { font: 600 .85rem var(--font-mono); user-select: all; }
 .email-link { padding-bottom: .2rem; border-bottom: 1px solid rgba(255,255,255,.6); font: 600 .75rem var(--font-mono); }
 .site-footer { padding: 2.5rem 0; }
 .site-footer-inner { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-ink-muted); font: 600 .62rem var(--font-mono); text-transform: uppercase; }

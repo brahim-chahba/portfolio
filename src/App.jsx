@@ -738,6 +738,13 @@ function TestimonialsSection() {
 }
 
 function ContactSection() {
+  const [copied, setCopied] = useState(false);
+
+  // mailto: silently does nothing without a mail app, so also copy the address.
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(site.email).then(() => setCopied(true), () => {});
+  };
+
   return (
     <section className="contact-section section-shell" id="contact" aria-labelledby="contact-heading">
       <p className="eyebrow eyebrow-light"><span /> {testimonials.length > 0 ? "08" : "07"} / Contact</p>
@@ -747,8 +754,18 @@ function ContactSection() {
           <p>Let’s turn it into something clear, reliable, and useful.</p>
         </div>
         <div className="contact-actions">
-          <a className="button button-light" href={`mailto:${site.email}`}>Start a conversation</a>
-          <a href={`mailto:${site.email}`} className="email-link">{site.email}</a>
+          <a className="button button-light" href={`mailto:${site.email}`} onClick={copyEmail}>Email me</a>
+          <a
+            className="email-link"
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-contact
+          >
+            Write in Gmail ↗
+          </a>
+          <p className="contact-email">{site.email}</p>
+          <p role="status">{copied ? "Email address copied. Paste it into any mail app." : ""}</p>
         </div>
       </div>
     </section>
