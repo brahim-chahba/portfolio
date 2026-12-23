@@ -46,6 +46,7 @@ Desktop.ini
 .netlify/
 
 # Generated screenshots & verification images
+_artifacts/
 verified-*.png
 portfolio-*.png
 verification-*.png

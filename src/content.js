@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/brahimchahba/",
   resume: "/Brahim_Chahba_CV.pdf",
   intro:
-    "I develop and deploy machine-learning and NLP systems, from semantic recommendation engines and transformer fine-tuning to RAG applications and production APIs.",
+    "I’m a final-year AI and software engineering student at ENSAH, Morocco. I develop and deploy machine-learning and NLP systems, from semantic recommendation engines and transformer fine-tuning to RAG applications and production APIs.",
 };
 
 export const navItems = [
@@ -19,7 +19,6 @@ export const navItems = [
   { label: "Stack", href: "#stack" },
   { label: "Certs", href: "#certifications" },
   { label: "About", href: "#about" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -87,8 +86,22 @@ export const projects = [
     tech: ["Python", "PyTorch", "Qwen2.5-3B", "LoRA/QLoRA", "Unsloth", "Hugging Face", "FAISS"],
     cover: "/covers/atlas-legal-ai.svg",
     github: "https://github.com/brahim-chahba/moroccan-legal-chatbot",
+    caseStudy: "/projects/atlaslegalai/",
     liveUrl: null,
     repositoryStatus: "Public repository",
+  },
+  {
+    title: "InternEngine",
+    year: "2026",
+    tags: ["Internship discovery", "Semantic ranking", "Reliability"],
+    summary:
+      "A multi-source internship discovery system that normalizes and deduplicates listings, ranks them against a candidate profile, and sends retry-aware alerts.",
+    tech: ["Python", "PostgreSQL", "Sentence Transformers", "Airflow", "Discord", "Docker"],
+    cover: "/covers/job-intelligence.svg",
+    github: "https://github.com/brahim-chahba/intern-engine-showcase",
+    caseStudy: "/projects/internengine/",
+    liveUrl: null,
+    repositoryStatus: "Public showcase",
   },
   {
     title: "Fake News Detection",
@@ -164,8 +177,8 @@ export const projects = [
   },
 ];
 
-// Add only approved, attributable quotes here. The UI intentionally renders a
-// verification state while this list is empty so no endorsement is fabricated.
+// Add only approved, attributable quotes here. The section stays hidden while
+// this list is empty.
 export const testimonials = [];
 
 export const skills = [

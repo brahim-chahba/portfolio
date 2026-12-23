@@ -32,13 +32,13 @@ function App() {
           <StackSection />
           <CertificationsSection />
           <AboutSection />
-          <TestimonialsSection />
+          {testimonials.length > 0 && <TestimonialsSection />}
           <ContactSection />
         </main>
 
         <footer className="site-footer">
           <div className="site-footer-inner">
-            <p>© {new Date().getFullYear()} {site.name}</p>
+            <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}</p>
           </div>
         </footer>
       </div>
@@ -124,6 +124,7 @@ function SiteNav() {
               {item.label}
             </a>
           ))}
+          <a href="/fr/" lang="fr" hrefLang="fr">Français</a>
         </nav>
       </div>
     </header>
@@ -138,7 +139,7 @@ function HeroSection() {
           <p className="eyebrow"><span /> AI × NLP × LLMs × MLOps</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h1 id="hero-heading">I turn complex systems into <em>useful products.</em></h1>
+          <h1 id="hero-heading">Brahim Chahba builds <em>useful AI systems.</em></h1>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="hero-intro">{site.intro}</p>
@@ -152,7 +153,7 @@ function HeroSection() {
         <Reveal delay={0.18}>
           <div className="hero-meta">
             <span>Based in {site.location}</span>
-            <span className="availability"><i /> Looking for a PFE internship</span>
+            <span className="availability"><i /> Open to 6-month PFE internships in AI and software engineering, from February 2027</span>
           </div>
         </Reveal>
       </div>
@@ -625,6 +626,9 @@ function ProjectsSection() {
                   {project.tech.map((item) => <li key={item}>{item}</li>)}
                 </ul>
                 <div className="project-links">
+                  {project.caseStudy && (
+                    <a className="project-link" href={project.caseStudy}>Read case study →</a>
+                  )}
                   {project.github ? (
                     <a className="project-link" href={project.github} target="_blank" rel="noopener noreferrer">View repository ↗</a>
                   ) : (
@@ -720,28 +724,16 @@ function AboutSection() {
 }
 
 function TestimonialsSection() {
-  const hasTestimonials = testimonials.length > 0;
-
   return (
     <Section id="testimonials" number="07" label="Testimonials" title="Good work is built on trust.">
-      {hasTestimonials ? (
-        <div className="testimonial-grid">
-          {testimonials.map((item, index) => (
-            <figure className="testimonial-card" key={`${item.name}-${index}`}>
-              <blockquote>“{item.quote}”</blockquote>
-              <figcaption><strong>{item.name}</strong><span>{item.role}</span></figcaption>
-            </figure>
-          ))}
-        </div>
-      ) : (
-        <div className="testimonial-empty">
-          <span className="quote-mark">“</span>
-          <div>
-            <h3>References are being verified.</h3>
-          </div>
-          <span className="status-chip">Verification in progress</span>
-        </div>
-      )}
+      <div className="testimonial-grid">
+        {testimonials.map((item, index) => (
+          <figure className="testimonial-card" key={`${item.name}-${index}`}>
+            <blockquote>“{item.quote}”</blockquote>
+            <figcaption><strong>{item.name}</strong><span>{item.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
     </Section>
   );
 }
@@ -749,7 +741,7 @@ function TestimonialsSection() {
 function ContactSection() {
   return (
     <section className="contact-section section-shell" id="contact" aria-labelledby="contact-heading">
-      <p className="eyebrow eyebrow-light"><span /> 08 / Contact</p>
+      <p className="eyebrow eyebrow-light"><span /> {testimonials.length > 0 ? "08" : "07"} / Contact</p>
       <div className="contact-grid">
         <div>
           <h2 id="contact-heading">Have a problem worth solving?</h2>
