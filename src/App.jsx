@@ -38,7 +38,7 @@ function App() {
 
         <footer className="site-footer">
           <div className="site-footer-inner">
-            <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}</p>
+            <p>© {site.name}</p>
           </div>
         </footer>
       </div>
@@ -79,6 +79,7 @@ function SiteNav() {
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return undefined;
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -87,11 +88,6 @@ function SiteNav() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
   return (
@@ -118,7 +114,7 @@ function SiteNav() {
             <a
               key={item.href}
               href={item.href}
-              aria-current={activeHash === item.href ? "page" : undefined}
+              aria-current={activeHash === item.href ? "location" : undefined}
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
@@ -423,10 +419,7 @@ function FourierBuilder() {
 
     const draw = (time) => {
       drawGrid();
-      if (!samples.length || !harmonics.length) {
-        if (!prefersReducedMotion && visible) animationFrame = requestAnimationFrame(draw);
-        return;
-      }
+      if (!samples.length || !harmonics.length) return; // portrait.onload starts the loop
 
       const duration = 16000;
       if (cycleStartedAt === null) cycleStartedAt = time;
@@ -524,7 +517,7 @@ function FourierBuilder() {
       if (prefersReducedMotion) draw(0);
       else if (visible) animationFrame = requestAnimationFrame(draw);
     };
-    portrait.src = "/me-white-removebg-preview.png";
+    portrait.src = "/portrait-outline.png";
     if (prefersReducedMotion) draw(0);
 
     return () => {
@@ -634,7 +627,7 @@ function ProjectsSection() {
                     <span className="project-status">{project.repositoryStatus}</span>
                   )}
                   {project.liveUrl && (
-                    <a className="project-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live project ↗</a>
+                    <a className="project-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveLabel ?? "Live project ↗"}</a>
                   )}
                 </div>
               </div>
@@ -687,7 +680,7 @@ function CertificationsSection() {
                   <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">Verify ↗</a>
                 )}
                 {!cert.documentUrl && !cert.credentialUrl && (
-                  <span className="cert-status" aria-label="No public credential link">—</span>
+                  <span className="cert-status">No public link</span>
                 )}
               </div>
             </article>

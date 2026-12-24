@@ -30,6 +30,9 @@ const count = Object.keys(pages).length;
 check(titles.size === count && !titles.has(undefined), "titles are unique");
 check(descriptions.size === count && !descriptions.has(undefined), "descriptions are unique");
 
+const css = (await get("/")).body.match(/href="(\/assets\/[^"]+\.css)"/)?.[1];
+check(css && (await get(css)).body.length > 5000, "homepage stylesheet is served");
+
 const sitemap = (await get("/sitemap.xml")).body;
 for (const path of Object.keys(pages)) check(sitemap.includes(`<loc>${SITE}${path}</loc>`), `sitemap lists ${path}`);
 const robots = (await get("/robots.txt")).body;

@@ -1,8 +1,6 @@
 export const site = {
   name: "Brahim Chahba",
-  role: "AI / Machine Learning Engineer",
   email: "brahimchahba9@gmail.com",
-  phone: "+212 6 59 52 29 99",
   location: "Sidi Ifni, Morocco",
   github: "https://github.com/brahim-chahba",
   linkedin: "https://www.linkedin.com/in/brahimchahba/",
@@ -82,8 +80,8 @@ export const projects = [
     year: "2026",
     tags: ["LLM fine-tuning", "RAG", "Legal AI"],
     summary:
-      "A multilingual French and Arabic Moroccan legal assistant grounded in legal sources and adapted to Moroccan terminology.",
-    tech: ["Python", "PyTorch", "Qwen2.5-3B", "LoRA/QLoRA", "Unsloth", "Hugging Face", "FAISS"],
+      "A French and Arabic Moroccan legal assistant. I prepared the data, fine-tuned Qwen2.5-3B with LoRA, and built the evaluation set; the team built the RAG application around it.",
+    tech: ["Python", "PyTorch", "Qwen2.5-3B", "LoRA/QLoRA", "Unsloth", "Hugging Face"],
     cover: "/covers/atlas-legal-ai.svg",
     github: "https://github.com/brahim-chahba/moroccan-legal-chatbot",
     caseStudy: "/projects/atlaslegalai/",
@@ -113,6 +111,7 @@ export const projects = [
     cover: "/covers/fake-news-azure.svg",
     github: "https://github.com/brahim-chahba/Fake-news-detection-azure",
     liveUrl: "https://tbpress.vercel.app/",
+    liveLabel: "News app (AI verifier paused) ↗",
     repositoryStatus: "Public repository",
   },
   {
@@ -156,8 +155,8 @@ export const projects = [
     year: "2026",
     tags: ["Systems", "Networking", "Backend"],
     summary:
-      "A compact Python backend experiment that implements a TCP server directly to explore sockets, request handling, and the foundations behind web frameworks.",
-    tech: ["Python", "TCP sockets", "HTTP fundamentals", "Server architecture"],
+      "An early-stage Python experiment: a TCP server written directly on sockets, covering bind, listen, accept, and clean shutdown.",
+    tech: ["Python", "TCP sockets"],
     cover: "/covers/backend-scratch.svg",
     github: "https://github.com/brahim-chahba/Backend-from-Scratch",
     liveUrl: null,
